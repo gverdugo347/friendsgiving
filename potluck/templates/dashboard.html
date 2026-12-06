@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+    <meta charset ="utf-8">
+    <title> Friendsgiving! </title>
+</head>
+<body>
+    <h1>Friendsgiving</h1>
+    <a href="/dishes/new/"> Bring a dish </a>
+    <!-- shoutout w3 schools here -->
+    {% for dish in dishes %}
+    <p>
+        {{dish.name}} by {{dish.friend.name}}, {{dish.category}}, {{dish.prep_minutes}} minutes, feeds {{dish.servings}}, allergens: {{dish.allergens}}
+        <a href="/dishes/{{dish.id}}/edit/"> Edit </a>
+        <a href="/dishes/{{dish.id}}/delete/"> Delete </a>
+    </p>
+    {% endfor %}
+</body>
+</html>

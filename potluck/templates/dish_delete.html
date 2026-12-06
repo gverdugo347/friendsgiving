@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+    <meta charset = "utf-8">
+    <title> Delete Dish </title>
+</head>
+<body>
+    <h1> Delete {{dish.name}} </h1>
+    <form method="post">
+        {% csrf_token %}
+    <button type = "submit"> Yes, delete it  </button>
+    </form>
+    <a href "/"> Cancel </a> 
+</body>
+</html>
