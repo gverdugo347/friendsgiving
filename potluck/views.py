@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Count
-
+from django.http import HttpResponse
+from openpyxl import Workbook
 # Create your views here.
 
 from .forms import DishForm
@@ -56,3 +57,15 @@ def dish_delete(request, dish_id):
         return redirect("dashboard")
     return render(request, "dish_delete.html", {"dish": dish})
 
+def export_xlsx(request):
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "Dishes"
+
+    sheet.append(["Dish", "Brought by", "Category", "Prep minutes", "Servings", "Allergens"])
+    for dish in Dish.objects.all():
+        sheet.append([dish.name, dish.friend.name, dish.category, dish.prep_minutes, dish.servings, dish.allergens])
+    response = HttpResponse(content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    response["Content-Disposition"] = 'attachment; filename="friendsgiving.xlsx"'        
+    workbook.save(response)
+    return response
