@@ -13,7 +13,7 @@ friendsgiving/
 ├── .github/
 │   ├── workflows/
 │       └── docker.yml             # github action that builds and publishes the container
-├── requirements.txt             
+├── friendsgiving_site/             
 │   ├── settings.py                #Django settings
 │   └── urls.py                    # The urls 
 └── potluck/
@@ -29,30 +29,38 @@ friendsgiving/
         └── dish_delete.html       #confirm deleting a dish   
 ```
 ## where to find each requirment 
+```
 - Form: "/dishes/new" (plus Edit and Delete on each dish)
 - Dashboard: "/"
 - Admin: "/admin/"
-- Models: "Friend" and "Dish" in "putluck/models.py"
+- Models: "Friend" and "Dish" in "potluck/models.py"
 - Excel export: "/export/"
 - Docker: "Dockerfile"
-- Github action: "github/workflows/docker.yml"
+- Github action: ".github/workflows/docker.yml"
 - Tests: "potluck/tests.py"
+```
 
 # ERD
 
 
 # Run it 
+```
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
+```
 
-# Webstes URL
+# Websites URL
 Open "http://127.0.0.1:8000" ADD YOUR FRIENDS ON ADMIN FIRST SO THEY SHOW UP ON THE FORM!!!
 
 # run it with docker
+```
 docker build -t friendsgiving .
 docker run --rm -p 8000:8000 friendsgiving
+```
 
 # Run the Tests
+```
 python manage.py test
+```
