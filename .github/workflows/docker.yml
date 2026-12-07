@@ -1,0 +1,47 @@
+#copy and pasted from assignment networkx-hello-world
+
+name: publish container
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+    contents: read
+    packages: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Log into GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor}}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate image name and tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+            images: ghcr.io/${{ github.repository_owner }}/friendsgiving
+            tags: |
+                type=ref,event=branch
+                type=semver,pattern={{version}}
+
+      - name: builds and pushes image
+        uses: docker/build-push-action@v6
+        with: 
+            context: .
+            push: true 
+            tags: ${{ steps.meta.outputs.tags}}
+            
+          
+
