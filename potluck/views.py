@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.db.models import Count
 
 # Create your views here.
 
@@ -7,7 +8,24 @@ from .models import Dish
 
 def dashboard(request):
     dishes = Dish.objects.all()
-    return render(request, "dashboard.html", {"dishes": dishes})
+    rows = (
+        Dish.objects
+        .values("category")
+        .annotate(count=Count("id"))
+        .order_by("category")
+
+    )
+
+    chart_data = {
+        "category_labels": [row["category"] for row in rows],
+        "category_counts": [row["count"] for row in rows],
+        "dish_names": [dish.name for dish in dishes],
+        "prep_minutes": [dish.prep_minutes for dish in dishes],
+
+
+    }
+
+    return render(request, "dashboard.html", {"dishes": dishes, "chart_data": chart_data})
 
 def dish_create(request):
     if request.method == "POST":

@@ -3,10 +3,16 @@
 <head>
     <meta charset ="utf-8">
     <title> Friendsgiving! </title>
+    <script src = "https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
 </head>
+
 <body>
     <h1>Friendsgiving</h1>
     <a href="/dishes/new/"> Bring a dish </a>
+    <h2> Dishes per category </h2>
+    <canvas id = "category-chart"></canvas>
+    <h2>Minutes Invested per dish</h2>
+    <canvas id = "minutes-chart"></canvas>
     <!-- shoutout w3 schools here -->
     {% for dish in dishes %}
     <p>
@@ -15,5 +21,34 @@
         <a href="/dishes/{{dish.id}}/delete/"> Delete </a>
     </p>
     {% endfor %}
+
+{{ chart_data|json_script:"chart-data" }}
+<script>
+    const chartData = JSON.parse(document.getElementById("chart-data").textContent);
+
+    new Chart(document.getElementById("category-chart"),{
+        type: "bar",
+        data:{
+            labels:chartData.category_labels,
+            datasets: [{label: "Dishes", data: chartData.category_counts}]
+        },
+        options:{
+            scales: {y: {beginAtZero: true, ticks: {precision: 0}}}
+        }
+    });
+
+    new Chart(document.getElementById("minutes-chart"), {
+       type: "bar",
+       data:{
+        labels: chartData.dish_names,
+        datasets: [{label:"Minutes", data: chartData.prep_minutes}]
+       },
+       options: {
+        scales: {y: {beginAtZero: true}}
+       }
+        
+    })
+</script>
+
 </body>
 </html>
