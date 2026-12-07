@@ -40,10 +40,10 @@ friendsgiving/
 - Tests: "potluck/tests.py"
 ```
 
-# ERD
+## ERD
+![ERD](erd.png)
 
-
-# Run it 
+## Run it 
 ```
 pip install -r requirements.txt
 python manage.py migrate
@@ -51,16 +51,16 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-# Websites URL
+## Websites URL
 Open "http://127.0.0.1:8000" ADD YOUR FRIENDS ON ADMIN FIRST SO THEY SHOW UP ON THE FORM!!!
 
-# run it with docker
+## run it with docker
 ```
 docker build -t friendsgiving .
 docker run --rm -p 8000:8000 friendsgiving
 ```
 
-# Run the Tests
+## Run the Tests
 ```
 python manage.py test
 ```
