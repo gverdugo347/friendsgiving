@@ -1,8 +1,8 @@
 ## friendsgiving
 
-A Django app for planning Friendsgiving with your close friends anywhere! Each friend just says what dish they're going to bring, say how long they've invested in it, whether it has any allergy ingedients, and how many people it can feed. The dashboard shows every dish with charts, and friends can update or delete their dish (please don't).
+A Django app for planning Friendsgiving with your close friends anywhere! Each friend just says what dish they're going to bring, say how long they've invested in it, whether it has any allergy ingredients, and how many people it can feed. The dashboard shows every dish with charts, and friends can update or delete their dish (please don't).
 
-## Project sturture
+## Project struture
 ```
 friendsgiving/
 ├── manage.py                 # Django command line tool
@@ -28,7 +28,7 @@ friendsgiving/
         ├── dish_form.html         #bring or edit a dish
         └── dish_delete.html       #confirm deleting a dish   
 ```
-## where to find each requirment 
+## where to find each requirement 
 ```
 - Form: "/dishes/new" (plus Edit and Delete on each dish)
 - Dashboard: "/"
