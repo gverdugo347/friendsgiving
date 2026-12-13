@@ -1,0 +1,9 @@
+[
+  {"model": "potluck.friend", "pk": 1, "fields": {"name": "Carol"}},
+  {"model": "potluck.friend", "pk": 2, "fields": {"name": "Oscar"}},
+  {"model": "potluck.friend", "pk": 3, "fields": {"name": "David"}},
+  {"model": "potluck.dish", "pk": 1, "fields": {"friend": 1, "name": "Pumpkin Pie", "category": "dessert", "prep_minutes": 90, "servings": 8, "allergens": "dairy, gluten", "date_added": "2026-12-14" }},
+  {"model": "potluck.dish", "pk": 2, "fields": {"friend": 2, "name": "Mac and Cheese", "category": "side", "prep_minutes": 65, "servings": 15, "allergens": "dairy", "date_added": "2026-12-14" }},
+  {"model": "potluck.dish", "pk": 3, "fields": {"friend": 3, "name": "Turkey", "category": "main", "prep_minutes": 97, "servings": 15, "allergens": "None", "date_added": "2026-12-14" }}
+  
+]

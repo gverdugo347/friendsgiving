@@ -22,7 +22,9 @@ friendsgiving/
     ├── forms.py                   #dishform
     ├── views.py                   #dashboard, create, update, delete, and export views
     ├── urls.py                    #App URLs
-    ├── tests.py                   #tests out everything!
+    ├── test_putluck.py                   #tests out everything!
+    ├── fixtures/               
+    │  └── starter.json            #starter imaginary friends and dishes       
     └── templates/
         ├── dashboard.html         #dashboard with chart.js charts
         ├── dish_form.html         #bring or edit a dish
@@ -59,6 +61,12 @@ Open "http://127.0.0.1:8000" ADD YOUR FRIENDS ON ADMIN FIRST SO THEY SHOW UP ON 
 docker build -t friendsgiving .
 docker run --rm -p 8000:8000 friendsgiving
 ```
+
+## Admin Details
+To sign into the admin page, you have to create a user first:
+'''
+python manage.py createsuperuser
+'''
 
 ## Run the Tests
 ```

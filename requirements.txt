@@ -1,2 +1,6 @@
+#versions!
 Django >= 5.2,<6.0
 openpyxl>= 3.1,<4.0
+
+#to test!
+pytest
